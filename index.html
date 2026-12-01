@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Session Log</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:30px}
+main{max-width:480px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#1d4ed8;color:white;border:0;cursor:pointer}
+li{padding:12px;background:#dbeafe;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Study Session Log</h1>
+<input id="subject" placeholder="Subject name">
+<input id="minutes" type="number" min="1" placeholder="Study time in minutes">
+<button id="add">Save Session</button>
+<h2 id="total">Total: 0 minutes</h2>
+<ul id="sessions"></ul>
+</main>
+<script>
+const subject=document.getElementById("subject");
+const minutes=document.getElementById("minutes");
+const sessions=document.getElementById("sessions");
+const total=document.getElementById("total");
+let records=JSON.parse(localStorage.getItem("studySessions")||"[]");
+
+function render(){
+sessions.innerHTML="";
+let sum=0;
+records.forEach((r,i)=>{
+sum+=r.minutes;
+const li=document.createElement("li");
+li.textContent=r.subject+" — "+r.minutes+" minutes ";
+const btn=document.createElement("button");
+btn.textContent="Delete";
+btn.onclick=()=>{
+records.splice(i,1);
+save();
+};
+li.append(btn);
+sessions.append(li);
+});
+total.textContent="Total: "+sum+" minutes ("+(sum/60).toFixed(2)+" hours)";
+}
+function save(){
+localStorage.setItem("studySessions",JSON.stringify(records));
+render();
+}
+document.getElementById("add").onclick=()=>{
+const name=subject.value.trim();
+const duration=Number(minutes.value);
+if(!name||minutes.value===""||
+!Number.isInteger(duration)||duration<=0)return;
+records.push({subject:name,minutes:duration});
+subject.value="";
+minutes.value="";
+save();
+};
+render();
+</script>
+</main>
+</body>
+</html>
