@@ -12,3 +12,5 @@ A simple application for recording study sessions.
 To help students track their study activities.
 ## Usage
 Record your study sessions and review the time spent on each subject.
+## Example
+Record a 45-minute mathematics study session.
