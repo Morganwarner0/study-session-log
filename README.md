@@ -14,3 +14,5 @@ To help students track their study activities.
 Record your study sessions and review the time spent on each subject.
 ## Example
 Record a 45-minute mathematics study session.
+## Project Goals
+Help students monitor their study activities.
