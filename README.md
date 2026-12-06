@@ -16,3 +16,6 @@ Record your study sessions and review the time spent on each subject.
 Record a 45-minute mathematics study session.
 ## Project Goals
 Help students monitor their study activities.
+## Key Benefits
+- Organized study records
+- Better learning time awareness
