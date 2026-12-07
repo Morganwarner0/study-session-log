@@ -19,3 +19,5 @@ Help students monitor their study activities.
 ## Key Benefits
 - Organized study records
 - Better learning time awareness
+## Future Improvements
+- Add weekly study time summaries.
