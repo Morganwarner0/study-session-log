@@ -21,3 +21,5 @@ Help students monitor their study activities.
 - Better learning time awareness
 ## Future Improvements
 - Add weekly study time summaries.
+## Usage Tips
+Record the actual duration of each study session.
